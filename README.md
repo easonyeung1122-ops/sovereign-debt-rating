@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-blue" alt="version">
+  <img src="https://img.shields.io/badge/version-1.1.0-blue" alt="version">
   <img src="https://img.shields.io/badge/skill-CodeBuddy-orange" alt="CodeBuddy Skill">
   <img src="https://img.shields.io/badge/license-Proprietary-red" alt="license">
 </p>
@@ -22,7 +22,9 @@
 
 ### 概述
 
-本仓库是一个 **CodeBuddy Skill**，基于系统化的**五大维度分析框架**，对任意主权国家/地区执行深度主权信用评级。该框架涵盖定量指标分析、定性制度判断、违约历史回顾以及完整投资逻辑映射。
+本仓库是一个 **CodeBuddy Skill**，基于系统化的**五大维度分析框架**，对任意主权国家/地区执行深度主权信用评级。框架涵盖定量指标分析、货币制度穿透、贸易结构拆解、定性制度判断、违约历史回顾、综合评分卡以及完整投资逻辑映射。
+
+**v1.1 新增**：数据韧性与实战经验、货币制度深度分析、贸易结构穿透、评级迁移历史、综合评分卡（四维加权）、ESG/社会结构维度。
 
 ### 研究方法作者
 
@@ -39,24 +41,33 @@
 - `主权评级` / `sovereign rating`
 - `主权违约` / `国家信用风险` / `债务危机`
 
-### 五大评级维度
+### 五大评级维度 + 增效模块
 
-| 维度 | 核心评估内容 |
+| 维度/模块 | 核心评估内容 |
 |------|-------------|
 | **① 政府与制度** | WGI六大治理指数、政治制度矩阵、政策传导链条、偿债意愿 |
-| **② 经济结构与增长** | GDP规模/增速/人均、通胀与失业、EM国家分类判断、增长韧性 |
-| **③ 财政与债务可持续性** | 债务/GDP、赤字率、外债结构、IMF外部支持分析、福利驱动型扩张风险 |
-| **④ 流动性与外部均衡** | 外汇储备覆盖、BOP三大账户拆解、贸易集中度(HHI)、预警阈值 |
-| **⑤ 市场与金融稳定性** | 5Y CDS利差、FX波动率、银行系统不良率、资本充足率 |
+| **② 经济结构与增长** | GDP规模/增速/人均（含PPP）、通胀与失业、EM国家分类、HHI集中度 |
+| **③ 财政与债务可持续性** | 债务/GDP、赤字率、财政结构穿透（收入端/支出端）、IMF外部支持、福利刚性风险 |
+| **④ 流动性与外部均衡** | 外汇储备覆盖、BOP三大账户、贸易结构穿透（前5大出口/进口/伙伴）、预警阈值 |
+| **⑤ 市场与金融稳定性** | 5Y CDS利差、FX波动率、银行CAR/NPL、央行独立性、公共部门净外币头寸 |
+| **🆕 货币制度深度** | 汇率制度矩阵、通胀目标制、央行法律独立性、利率曲线传导、UIP/IRP利差管理 |
+| **🆕 贸易结构穿透** | 前5大出口/进口商品拆解、前5大贸易伙伴、HHI集中度、单点故障风险评估 |
+| **🆕 评级迁移历史** | S&P/Moody's/Fitch 5年迁移轨迹、上调/下调触发条件分析 |
+| **🆕 综合评分卡** | 四维加权打分（经济20%+制度20%+财政30%+风险30%），评分→信用等级映射 |
+| **🆕 ESG/社会结构** | 基尼系数、人类发展指数HDI、养老金替代率、人口老龄化制约 |
 
-### 数据源
+### 数据韧性与实战经验
 
-| 优先级 | 来源 | 接入方式 |
-|--------|------|---------|
-| 1 | **IMF WEO** (SDMX 3.0) | `sdmx1` Python 库，无需认证 |
-| 2 | **World Bank WDI + WGI** (REST v2) | 直接 `requests.get()`，无需认证 |
-| 3 | Bloomberg Terminal | BLP/BPIPE API |
-| 4 | 各国央行/财政部 | 网页抓取 |
+v1.1 新增基于智利深度评级的实战数据教训：
+
+| 常见数据陷阱 | 解决方案 |
+|-------------|---------|
+| World Bank IDS 不覆盖 OECD 高收入国家外债 | → 改用央行 BOP 年报 / CEIC / Trading Economics |
+| WGI API 偶有同步延迟 | → 交叉验证 DataBank 官网 + AI Deep Research |
+| 银行 CAR 在 WB 与央行间口径差异可达 50%+ | → 优先使用央行原始数据并标注来源 |
+| CDS 免费 API 均为 JS 动态渲染 | → Bloomberg 终端 / worldgovernmentbonds.com 历史 CSV |
+
+详见 SKILL.md「数据韧性与实战经验」完整章节。
 
 ### 文件结构
 
@@ -75,13 +86,22 @@ sovereign-debt-rating/
 - 安装路径：`~/.codebuddy/skills/sovereign-debt-rating/`
 - 需要 Python 环境用于 API 数据拉取（`pip install sdmx1 requests pandas`）
 
+### 版本历史
+
+| 版本 | 日期 | 变更 |
+|------|------|------|
+| **1.1** | 2026-07-28 | 新增数据韧性经验、货币制度分析、贸易穿透、评分卡、ESG |
+| 1.0 | 2026-07-28 | 初始发布：五大维度 + 违约研究 + 案例框架 |
+
 ---
 
 ## 📖 English
 
 ### Overview
 
-This repository is a **CodeBuddy Skill** that performs systematic sovereign credit assessments on any country/region using a structured **five-dimension analytical framework**. It covers quantitative indicators, qualitative institutional judgments, default history review, and complete investment logic mapping.
+This repository is a **CodeBuddy Skill** that performs systematic sovereign credit assessments on any country/region using a structured **five-dimension analytical framework** enhanced with monetary regime analysis, trade penetration, integrated scoring, and ESG dimensions. It covers quantitative indicators, qualitative institutional judgments, default history review, and complete investment logic mapping.
+
+**v1.1 New**: Data resilience guide, monetary regime deep-dive, trade penetration analysis, rating migration history, integrated scorecard (4-dimension weighted), ESG/social structure dimension.
 
 ### Methodology Author
 
@@ -98,24 +118,33 @@ The skill activates automatically when the following phrases are used in CodeBud
 - `sovereign rating` / `sovereign default`
 - `country credit risk` / `debt crisis`
 
-### Five Rating Dimensions
+### Five Rating Dimensions + Enhanced Modules
 
-| Dimension | Core Assessment |
-|-----------|----------------|
-| **① Government & Institutions** | WGI six governance indicators, political system matrix, policy transmission chain, willingness to pay |
-| **② Economic Structure & Growth** | GDP scale/growth/per capita, inflation & unemployment, EM country classification, growth resilience |
-| **③ Fiscal Structure & Debt Sustainability** | Debt/GDP, deficit rate, external debt structure, IMF support analysis, welfare-driven fiscal expansion risk |
-| **④ Liquidity & External Balance** | FX reserve coverage, BOP three-account decomposition, trade concentration (HHI), warning thresholds |
-| **⑤ Market & Financial Stability** | 5Y CDS spread, FX volatility, banking NPL ratio, capital adequacy ratio |
+| Dimension / Module | Core Assessment |
+|------|-------------|
+| **① Government & Institutions** | WGI six indicators, political system matrix, policy transmission, willingness to pay |
+| **② Economic Structure & Growth** | GDP scale/growth/per capita (incl. PPP), inflation & unemployment, EM classification, HHI |
+| **③ Fiscal Structure & Debt Sustainability** | Debt/GDP, deficit rate, fiscal structure penetration (revenue/expenditure), IMF support |
+| **④ Liquidity & External Balance** | FX reserve coverage, BOP decomposition, trade penetration (top-5 exports/imports/partners) |
+| **⑤ Market & Financial Stability** | 5Y CDS, FX volatility, bank CAR/NPL, central bank independence, public sector net FX position |
+| **🆕 Monetary Regime Deep-Dive** | FX regime matrix, inflation targeting, CB legal independence, yield curve transmission |
+| **🆕 Trade Penetration** | Top-5 export/import breakdown, top-5 trade partners, HHI concentration, single-point failure risk |
+| **🆕 Rating Migration History** | S&P/Moody's/Fitch 5-year migration path, upgrade/downgrade trigger conditions |
+| **🆕 Integrated Scorecard** | 4-dim weighted scoring (Economic 20% + Institutional 20% + Fiscal 30% + Risk 30%) |
+| **🆕 ESG / Social Structure** | Gini coefficient, Human Development Index, pension replacement rate, aging constraints |
 
-### Data Sources
+### Data Resilience & Field Experience
 
-| Priority | Source | Access Method |
-|----------|--------|---------------|
-| 1 | **IMF WEO** (SDMX 3.0) | `sdmx1` Python library, no auth required |
-| 2 | **World Bank WDI + WGI** (REST v2) | Direct `requests.get()`, no auth required |
-| 3 | Bloomberg Terminal | BLP/BPIPE API |
-| 4 | Central Banks / Ministries of Finance | Web scraping |
+v1.1 adds practical data lessons from Chile deep-dive rating:
+
+| Common Data Trap | Solution |
+|-------------|---------|
+| World Bank IDS excludes OECD high-income countries | → Use central bank BOP reports / CEIC / Trading Economics |
+| WGI API occasional sync lag | → Cross-validate with DataBank web + AI Deep Research |
+| Bank CAR can differ 50%+ between WB and central bank | → Prioritize central bank data, annotate source |
+| CDS free sources are JS-rendered only | → Bloomberg Terminal / worldgovernmentbonds.com historical CSV |
+
+See SKILL.md "Data Resilience & Field Experience" for the full chapter.
 
 ### File Structure
 
@@ -133,6 +162,13 @@ sovereign-debt-rating/
 - This Skill is designed for the **CodeBuddy** platform
 - Installation path: `~/.codebuddy/skills/sovereign-debt-rating/`
 - Python environment required for API data fetching (`pip install sdmx1 requests pandas`)
+
+### Version History
+
+| Version | Date | Changes |
+|------|------|------|
+| **1.1** | 2026-07-28 | Added data resilience, monetary regime analysis, trade penetration, scorecard, ESG |
+| 1.0 | 2026-07-28 | Initial release: 5-D framework + default research + case studies |
 
 ---
 
