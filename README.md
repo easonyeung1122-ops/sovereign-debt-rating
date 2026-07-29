@@ -28,7 +28,7 @@
 
 ### 研究方法作者
 
-> **研究方法作者：伟大的信用分析员 — Peter Li**
+> **研究方法作者：伟大的信用分析员/三爪之王 — Peter Li**
 
 本评级框架及方法论由 **Peter Li** 原创开发，基于对主权债务市场、IMF 机制、国际收支理论和全球违约案例的多年深入研究。
 
@@ -109,7 +109,7 @@ This repository is a **CodeBuddy Skill** that performs systematic sovereign cred
 
 ### Methodology Author
 
-> **Methodology Author: Peter Li — The Great Credit Analyst**
+> **Methodology Author: Peter Li — The Great Credit Analyst / King of the Three Claws**
 
 This rating framework and methodology was originally developed by **Peter Li**, based on years of in-depth research on sovereign debt markets, IMF mechanisms, balance of payments theory, and global default case studies.
 
@@ -135,7 +135,10 @@ The skill activates automatically when the following phrases are used in CodeBud
 | **🆕 Trade Penetration** | Top-5 export/import breakdown, top-5 trade partners, HHI concentration, single-point failure risk |
 | **🆕 Rating Migration History** | S&P/Moody's/Fitch 5-year migration path, upgrade/downgrade trigger conditions |
 | **🆕 Integrated Scorecard** | 4-dim weighted scoring (Economic 20% + Institutional 20% + Fiscal 30% + Risk 30%) |
-| **🆕 ESG / Social Structure** | Gini coefficient, Human Development Index, pension replacement rate, aging constraints |
+| **🆕 ESG / Social Structure** | Gini coefficient, HDI, pension replacement rate, VAT Gap, labor emigration, urban-rural divide |
+| **🆕 Integrated Rating & Outlook** | Short-term refinancing exposure, medium-term debt sustainability direction, 3-agency migration & trigger table, 6-12mo key tracking events |
+| **🆕 EU EDP Analysis** | EU Excessive Deficit Procedure review cycle, RRF fund freeze risk → rating downgrade transmission |
+| **🆕 Sovereign-Bank Nexus** | Bank sovereign bond holdings → debt devaluation → capital erosion → implicit guarantee → rating downgrade loop |
 
 ### Data Resilience & Field Experience
 
@@ -171,7 +174,8 @@ sovereign-debt-rating/
 
 | Version | Date | Changes |
 |------|------|------|
-| **1.1** | 2026-07-28 | Added data resilience, monetary regime analysis, trade penetration, scorecard, ESG |
+| **1.2** | 2026-07-29 | Added Integrated Rating & Outlook, EU EDP, Sovereign-Bank Nexus, VAT Gap/Diaspora (Romania deep-dive) |
+| 1.1 | 2026-07-28 | Added data resilience, monetary regime analysis, trade penetration, scorecard, ESG |
 | 1.0 | 2026-07-28 | Initial release: 5-D framework + default research + case studies |
 
 ---
