@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.1.0-blue" alt="version">
+  <img src="https://img.shields.io/badge/version-1.2.0-blue" alt="version">
   <img src="https://img.shields.io/badge/skill-CodeBuddy-orange" alt="CodeBuddy Skill">
   <img src="https://img.shields.io/badge/license-Proprietary-red" alt="license">
 </p>
@@ -24,7 +24,7 @@
 
 本仓库是一个 **CodeBuddy Skill**，基于系统化的**五大维度分析框架**，对任意主权国家/地区执行深度主权信用评级。框架涵盖定量指标分析、货币制度穿透、贸易结构拆解、定性制度判断、违约历史回顾、综合评分卡以及完整投资逻辑映射。
 
-**v1.1 新增**：数据韧性与实战经验、货币制度深度分析、贸易结构穿透、评级迁移历史、综合评分卡（四维加权）、ESG/社会结构维度。
+**v1.2 新增**：综合评级判断与跟踪展望（短期流动性/中长期债务可持续性/三大评级迁移表格/6-12月触发事件）、EU EDP专项分析、主权-银行风险共振、VAT Gap/Diaspora/城乡二元化ESG子指标。
 
 ### 研究方法作者
 
@@ -54,7 +54,10 @@
 | **🆕 贸易结构穿透** | 前5大出口/进口商品拆解、前5大贸易伙伴、HHI集中度、单点故障风险评估 |
 | **🆕 评级迁移历史** | S&P/Moody's/Fitch 5年迁移轨迹、上调/下调触发条件分析 |
 | **🆕 综合评分卡** | 四维加权打分（经济20%+制度20%+财政30%+风险30%），评分→信用等级映射 |
-| **🆕 ESG/社会结构** | 基尼系数、人类发展指数HDI、养老金替代率、人口老龄化制约 |
+| **🆕 ESG/社会结构** | 基尼系数、HDI、养老金替代率、VAT Gap、劳动人口外流、城乡二元化 |
+| **🆕 综合评级与跟踪展望** | 短期再融资敞口、中长期债务可持续方向、三大评级迁移与触发表格、6-12月关键跟踪事件 |
+| **🆕 EU EDP专项分析** | EU超额赤字程序审查周期、RRF资金冻结风险→评级降级传导 |
+| **🆕 主权-银行风险共振** | 银行持主权债比例→国债贬值→资本侵蚀→隐性担保→评级下调闭环 |
 
 ### 数据韧性与实战经验
 
@@ -90,7 +93,8 @@ sovereign-debt-rating/
 
 | 版本 | 日期 | 变更 |
 |------|------|------|
-| **1.1** | 2026-07-28 | 新增数据韧性经验、货币制度分析、贸易穿透、评分卡、ESG |
+| **1.2** | 2026-07-29 | 新增综合评级与跟踪展望、EU EDP、主权-银行风险共振、VAT Gap/Diaspora（罗马尼亚深度评级实战） |
+| 1.1 | 2026-07-28 | 新增数据韧性经验、货币制度分析、贸易穿透、评分卡、ESG |
 | 1.0 | 2026-07-28 | 初始发布：五大维度 + 违约研究 + 案例框架 |
 
 ---
@@ -101,7 +105,7 @@ sovereign-debt-rating/
 
 This repository is a **CodeBuddy Skill** that performs systematic sovereign credit assessments on any country/region using a structured **five-dimension analytical framework** enhanced with monetary regime analysis, trade penetration, integrated scoring, and ESG dimensions. It covers quantitative indicators, qualitative institutional judgments, default history review, and complete investment logic mapping.
 
-**v1.1 New**: Data resilience guide, monetary regime deep-dive, trade penetration analysis, rating migration history, integrated scorecard (4-dimension weighted), ESG/social structure dimension.
+**v1.2 New**: Integrated rating & outlook (short-term liquidity/medium-term debt sustainability/3-agency migration table/6-12mo triggers), EU EDP analysis, sovereign-bank nexus, VAT Gap/Diaspora/urban-rural ESG sub-indicators.
 
 ### Methodology Author
 
